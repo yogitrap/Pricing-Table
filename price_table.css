@@ -1,0 +1,138 @@
+*{
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+html{
+    font-size: 1vw;
+}
+header{
+    position: relative;
+    margin-bottom: 5%;
+    top: 0;
+    width: 100%;
+    text-align: center;
+    background-color: #f9fafc;
+    border-bottom: 1px solid black;
+}
+.container{
+    position: relative;
+    width: 80vw;
+    height: max-content;
+    margin: auto;
+}
+
+.container > div{
+    position: relative;
+    display: inline-block;
+    width: calc((100% / 5) - 1rem);
+    min-width: fit-content;
+    border-radius: 10px;
+}
+
+.container div *{
+    height: 1.8rem;
+}
+
+.container div:not([class="properties"]) *{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+.container div *:not([id*="nopad"]){
+    padding: 1.5rem;
+    border-bottom: 1px solid #f1f2f3;
+}
+.getstarted{
+    padding: 1.5rem;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+.getstarted::after{
+    content: "";
+    background-image: url(down\ arrow-1.svg);
+    background-size: contain;
+    height: 2rem;
+    width: 2rem;
+}
+.highline{
+    margin: 10%;
+    border-radius: 9999px;
+}
+.container div:last-child .line{
+    width: 100%;
+}
+.properties{
+    top: -3.05rem;
+    background-color: #f9fafc;
+    border-top-left-radius: 5%;
+}
+.properties :last-child{
+    border-bottom-left-radius: 5%;
+}
+.properties div{
+    display: flex;
+    align-items: center;
+}
+.checkmark::after{
+    content: "";
+    display: block;
+    background-image: url(check-1.svg);
+    background-repeat: no-repeat;
+    background-size: contain;
+    height: 1rem;
+    width: 1rem;
+}
+
+[id*="blu"]{
+    color: #3b52b1;
+}
+
+h1{
+    margin-top:0.7rem;
+    margin-bottom: 0.7rem;
+}
+
+.time_limit{
+    margin-bottom: 2rem;
+}
+
+.container > div:not([class="properties"]):hover{
+    background-color: #121826;
+    background-image: url(bg-pattern.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    color: white;
+}
+.container div:not([class="properties"]):hover div{
+    border-bottom: #121826 solid 1px;
+    color: white;
+}
+
+.container div:not([class="properties"]):hover .getstarted{
+    background-color: #7d4f1e;
+}
+
+.container div:not([class="properties"]):hover .highline{
+    background-color: #273fa9;
+}
+.container div:not([class="properties"]):hover .checkmark::after{
+    background-image: url(check.svg);
+}
+.container div:not([class="properties"]):hover .getstarted::after{
+    background-image: url(down\ arrow.svg);
+}
+@media (max-width:1024px){
+    .free{
+        display: none !important;
+    }
+}
+
+@media (max-width:640px){
+    html{
+        font-size: 2vw;
+    }
+    .Team{
+        display: none !important;
+    }
+}
